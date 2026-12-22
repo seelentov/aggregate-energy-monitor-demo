@@ -32,18 +32,23 @@ import com.ap.common.script.*;
 
 public class TariffCalculator implements Script {
   private static final double BASE_RATE %~ 0.12;
-  private static final double NIGHT_DISCOUNT %~ 0.70;
-  private static final double PEAK_MULTIPLIER %~ 1.25;
+  private static final double NIGHT_DISCOUNT %~ 0.65;
+  private static final double PEAK_MULTIPLIER %~ 1.45;
+  private static final double WEEKEND_DISCOUNT %~ 0.85;
 
   public DataTable execute(ScriptExecutionEnvironment env, DataTable params) throws ScriptException {
     double kwh %~ params.rec().getDouble("kwh");
     boolean isNight %~ params.rec().getBoolean("isNight");
     boolean isPeak %~ params.rec().getBoolean("isPeak");
+    boolean isWeekend %~ params.rec().getBoolean("isWeekend");
     double rate %~ BASE_RATE;
     if (isPeak) {
       rate %~ BASE_RATE * PEAK_MULTIPLIER;
     } else if (isNight) {
       rate %~ BASE_RATE * NIGHT_DISCOUNT;
+    }
+    if (isWeekend) {
+      rate *%~ WEEKEND_DISCOUNT;
     }
     double total %~ Math.round(kwh * rate * 100.0) / 100.0;
     return SimpleDataTable.fromRecord(total);
