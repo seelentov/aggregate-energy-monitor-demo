@@ -1,0 +1,1 @@
+<F=<<id><S><F=EK><A=><D=Application/Plugin ID><H=ID of another Application required by the application. It should match the name of another application’s context, e.g. "baseApp".>><R=<K=>><B=<id#choices=callFunction({.:}, 'getPluginIdMap')>>>

@@ -1,0 +1,57 @@
+<F=<<name><S><F=C><A=><D=Script Name><H=Name of the resource and corresponding system context, required to refer to this resource from other parts of the system. It should satisfy the context naming conventions. WARNING: changing name will corrupt all references to the resource.><V=<I=><L=1 50><R=\w+^^Name may contain only Latin letters, digits, and underscores>>><<description><S><F=C><A=><D=Script Description><H=This field defines the script textual description. This is also a description of the Script context.><V=<L=0 100><R=[^\p{Cntrl}]*^^Description may contain only printable characters>>><<scriptLanguage><S><F=C><A=javaLanguage><D=Language Type><S=<Java=javaLanguage><R=rLanguage><Python=pythonLanguage>>><<text><S><A=import com.ap.common.context.*;
+import com.ap.common.datatable.*;
+import com.ap.common.script.*;
+import com.ap.common.server.*;
+
+import com.ap.*;
+import com.ap.context.*;
+import com.ap.script.*;
+
+public class %%ScriptClassNamePattern%% implements Script
+{
+  public DataTable execute(ScriptExecutionEnvironment environment, DataTable parameters) throws ScriptException
+  {
+    return null;
+  }
+}
+><D=Script Text><H=This field includes the script source in Java programming language.><E=code><O=java>><<rText><S><A=dataSetMatrixInput # Input Argument (Matrix)
+
+
+
+
+dataSetMatrixOutput # Output Argument (Matrix)
+><D=R Script Text><E=code><O=interpretedLanguage>><<pythonText><S><A=dataSetDataFrameInput # Input Argument (pandas.DataFrame)
+
+
+
+
+dataSetDataFrameOutput # Output Argument (pandas.DataFrame)
+><D=Python Script Text><E=code><O=interpretedLanguage>><<autorun><B><A=0><D=Launch Automatically Upon Server Startup><H=This flag enables the script launch upon the server startup.>><M=1><X=1><B=<text#hidden={scriptLanguage} !%~ "javaLanguage"><rText#hidden={scriptLanguage} !%~ "rLanguage"><pythonText#hidden={scriptLanguage} !%~ "pythonLanguage">>><R=<tariff_calculator><Tariff Calculator Script><javaLanguage><import com.ap.common.context.*;
+import com.ap.common.datatable.*;
+import com.ap.common.script.*;
+
+public class TariffCalculator implements Script {
+  private static final double BASE_RATE %~ 0.12;
+  private static final double NIGHT_DISCOUNT %~ 0.70;
+
+  public DataTable execute(ScriptExecutionEnvironment env, DataTable params) throws ScriptException {
+    double kwh %~ params.rec().getDouble("kwh");
+    boolean isNight %~ params.rec().getBoolean("isNight");
+    double rate %~ isNight ? BASE_RATE * NIGHT_DISCOUNT : BASE_RATE;
+    double total %~ kwh * rate;
+    return SimpleDataTable.fromRecord(total);
+  }
+}
+><dataSetMatrixInput # Input Argument (Matrix)
+
+
+
+
+dataSetMatrixOutput # Output Argument (Matrix)
+><dataSetDataFrameInput # Input Argument (pandas.DataFrame)
+
+
+
+
+dataSetDataFrameOutput # Output Argument (pandas.DataFrame)
+><0>>
