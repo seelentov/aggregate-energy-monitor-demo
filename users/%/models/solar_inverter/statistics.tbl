@@ -1,0 +1,1 @@
+<F=<<name><S><F=NK><A=<NULL>><D=Channel Name><H=This is a unique channel ID used to refer to channel data.><V=<L=1 2147483647><R=\w+^^Name may contain only Latin letters, digits, and underscores>>><<variable><S><F=E><A=><D=Variable><H=Name of the variable whose value will be used in the statistical channel.><I=fi_variable>><<statistics><T><A=<F=>><D=Statistics>><F=R>>
