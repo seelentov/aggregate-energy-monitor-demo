@@ -28,5 +28,4 @@ public class %%ScriptClassNamePattern%% implements FunctionImplementation
 }
 ><1+
 2+
-3+
 4><><<NULL>><1><<NULL>>>
