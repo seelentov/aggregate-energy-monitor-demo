@@ -26,4 +26,8 @@ public class %%ScriptClassNamePattern%% implements FunctionImplementation
     return null;
   }
 }
-><><><<NULL>><1><<NULL>>>
+><1+
+1+
+1+
+1+
+1><><<NULL>><1><<NULL>>>
