@@ -26,7 +26,7 @@ dataSetMatrixOutput # Output Argument (Matrix)
 
 
 dataSetDataFrameOutput # Output Argument (pandas.DataFrame)
-><D=Python Script Text><E=code><O=interpretedLanguage>><<autorun><B><A=0><D=Launch Automatically Upon Server Startup><H=This flag enables the script launch upon the server startup.>><M=1><X=1><B=<text#hidden={scriptLanguage} !%~ "javaLanguage"><rText#hidden={scriptLanguage} !%~ "rLanguage"><pythonText#hidden={scriptLanguage} !%~ "pythonLanguage">>><R=<tariff_calculator><Tariff Calculator Script><javaLanguage><import com.ap.common.context.*;
+><D=Python Script Text><E=code><O=interpretedLanguage>><<autorun><B><A=0><D=Launch Automatically Upon Server Startup><H=This flag enables the script launch upon the server startup.>><M=1><X=1><B=<text#hidden={scriptLanguage} !%~ "javaLanguage"><rText#hidden={scriptLanguage} !%~ "rLanguage"><pythonText#hidden={scriptLanguage} !%~ "pythonLanguage">>><R=<tariff_calculator><Tariff Calculator Script1><javaLanguage><import com.ap.common.context.*;
 import com.ap.common.datatable.*;
 import com.ap.common.script.*;
 
